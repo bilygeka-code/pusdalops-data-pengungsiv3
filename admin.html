@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin • PUSDALOPS PB BPBD PROVINSI PAPUA</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg-main: #09111e;
+      --bg-grad-top: #12243f;
+      --bg-panel: #0f1b2e;
+      --bg-topbar: rgba(15, 27, 46, 0.92);
+      --bg-card: #132238;
+      --bg-input: #0c1626;
+      --border: rgba(148, 163, 184, 0.16);
+      --row-border: rgba(148, 163, 184, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #22c55e;
+      --accent-rose: #f43f5e;
+      --primary-btn-bg: rgba(56, 189, 248, 0.18);
+      --primary-btn-border: rgba(56, 189, 248, 0.45);
+      --primary-btn-text: #e0f2fe;
+      --success-btn-bg: rgba(34, 197, 94, 0.18);
+      --success-btn-border: rgba(34, 197, 94, 0.45);
+      --success-btn-text: #bbf7d0;
+      --danger-btn-bg: rgba(244, 63, 94, 0.16);
+      --danger-btn-border: rgba(244, 63, 94, 0.4);
+      --danger-btn-text: #fecdd3;
+      --toast-text: #4ade80;
+    }
+
+    :root[data-theme="light"] {
+      --bg-main: #eef3f9;
+      --bg-grad-top: #dce8f6;
+      --bg-panel: #ffffff;
+      --bg-topbar: rgba(255, 255, 255, 0.95);
+      --bg-card: #f8fafc;
+      --bg-input: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --row-border: rgba(15, 23, 42, 0.08);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-blue: #0284c7;
+      --accent-green: #16a34a;
+      --accent-rose: #dc2626;
+      --primary-btn-bg: rgba(2, 132, 199, 0.14);
+      --primary-btn-border: rgba(2, 132, 199, 0.35);
+      --primary-btn-text: #0c4a6e;
+      --success-btn-bg: rgba(22, 163, 74, 0.14);
+      --success-btn-border: rgba(22, 163, 74, 0.35);
+      --success-btn-text: #14532d;
+      --danger-btn-bg: rgba(220, 38, 38, 0.12);
+      --danger-btn-border: rgba(220, 38, 38, 0.35);
+      --danger-btn-text: #7f1d1d;
+      --toast-text: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, var(--bg-grad-top) 0%, var(--bg-main) 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 22px 32px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-topbar);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px 4px 9px;
+    }
+
+    .theme-control label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    select.theme-select {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-border);
+      color: var(--primary-btn-text);
+    }
+
+    .btn-success {
+      background: var(--success-btn-bg);
+      border-color: var(--success-btn-border);
+      color: var(--success-btn-text);
+    }
+
+    .btn-danger {
+      background: var(--danger-btn-bg);
+      border-color: var(--danger-btn-border);
+      color: var(--danger-btn-text);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .cat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cat-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cat-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .cat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .summary-preview strong {
+      display: block;
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--toast-text);
+      min-height: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--row-border);
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .json-area {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">PANEL ADMIN • PUSDALOPS PB BPBD PROVINSI PAPUA</div>
+        <div class="brand-sub">Input, Pembaruan &amp; Sinkronisasi Data Pengungsi ke Dashboard Utama (index.html)</div>
+      </div>
+      <div class="top-actions">
+        <span class="brand-sub" id="adminLastSync">Sinkron: -</span>
+        <div class="theme-control">
+          <label for="themeSelect">Tema:</label>
+          <select id="themeSelect" class="theme-select" aria-label="Pilih Mode Tampilan">
+            <option value="dark">Mode Gelap</option>
+            <option value="light">Mode Terang</option>
+          </select>
+          <button id="btnToggleTheme" type="button" class="btn" style="padding: 4px 9px; font-size: 11px;">Mode Terang</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary">← Kembali ke Dashboard Utama</a>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <!-- FORM INPUT / EDIT POSKO -->
+      <section class="panel">
+        <h2 id="formHeading" class="panel-title">Tambah Data Posko Baru</h2>
+        <p class="panel-sub">Isi rincian kategori usia/gender; jumlah Pengungsi Menetap &amp; Kelompok Rentan dapat dihitung otomatis atau disesuaikan.</p>
+
+        <form id="poskoForm">
+          <input type="hidden" id="editPoskoId" />
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="inputNama">Nama Posko Pengungsian *</label>
+              <input id="inputNama" type="text" required placeholder="Contoh: Posko Kantor Distrik Abepura" />
+            </div>
+            <div class="field">
+              <label for="inputWilayah">Wilayah (Kab/Kota) *</label>
+              <select id="inputWilayah" required>
+                <option value="Kota Jayapura">Kota Jayapura</option>
+                <option value="Kab. Jayapura">Kab. Jayapura</option>
+                <option value="Kab. Keerom">Kab. Keerom</option>
+                <option value="Kab. Sarmi">Kab. Sarmi</option>
+                <option value="Kab. Mamberamo Raya">Kab. Mamberamo Raya</option>
+                <option value="Kab. Biak Numfor">Kab. Biak Numfor</option>
+                <option value="Kab. Supiori">Kab. Supiori</option>
+                <option value="Kab. Kepulauan Yapen">Kab. Kepulauan Yapen</option>
+                <option value="Kab. Waropen">Kab. Waropen</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="inputStatus">Status Posko</label>
+              <select id="inputStatus">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inputKoordinator">Koordinator / Petugas</label>
+              <input id="inputKoordinator" type="text" placeholder="Nama petugas / regu piket" />
+            </div>
+            <div class="field">
+              <label for="inputKK">Jumlah Kepala Keluarga (KK)</label>
+              <input id="inputKK" type="number" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="inputMasuk">Total Pengungsi Masuk</label>
+              <input id="inputMasuk" type="number" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="inputKeluar">Total Pengungsi Keluar</label>
+              <input id="inputKeluar" type="number" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="inputMasukHariIni">Masuk Hari Ini (+)</label>
+              <input id="inputMasukHariIni" type="number" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="inputKeluarHariIni">Keluar Hari Ini (-)</label>
+              <input id="inputKeluarHariIni" type="number" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="inputMenetapOverride">Pengungsi Menetap (Jiwa)</label>
+              <input id="inputMenetapOverride" type="number" min="0" placeholder="Otomatis dari L+P" />
+            </div>
+            <div class="field">
+              <label for="inputTotalOverride">Total Terdata (Jiwa)</label>
+              <input id="inputTotalOverride" type="number" min="0" placeholder="Otomatis hitung" />
+            </div>
+          </div>
+
+          <div class="cat-box">
+            <div class="cat-box-title">Rincian Kategori Usia &amp; Kelompok Khusus (L / P)</div>
+
+            <div class="cat-row">
+              <span>Bayi (0–11 Bln)</span>
+              <input id="bayiL" type="number" min="0" value="0" placeholder="L" />
+              <input id="bayiP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Balita (12–59 Bln)</span>
+              <input id="balitaL" type="number" min="0" value="0" placeholder="L" />
+              <input id="balitaP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Anak (5–12 Thn)</span>
+              <input id="anakL" type="number" min="0" value="0" placeholder="L" />
+              <input id="anakP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Remaja (13–17 Thn)</span>
+              <input id="remajaL" type="number" min="0" value="0" placeholder="L" />
+              <input id="remajaP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Dewasa Produktif (18–59 Thn)</span>
+              <input id="dewasaL" type="number" min="0" value="0" placeholder="Laki-laki" />
+              <input id="dewasaP" type="number" min="0" value="0" placeholder="Perempuan" />
+            </div>
+
+            <div class="cat-row">
+              <span>Lansia (+60 Thn)</span>
+              <input id="lansiaL" type="number" min="0" value="0" placeholder="L" />
+              <input id="lansiaP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Disabilitas (Khusus)</span>
+              <input id="disabilitasL" type="number" min="0" value="0" placeholder="L" />
+              <input id="disabilitasP" type="number" min="0" value="0" placeholder="P" />
+            </div>
+
+            <div class="cat-row">
+              <span>Ibu Hamil (Khusus - Jiwa)</span>
+              <input id="ibuHamil" type="number" min="0" value="0" placeholder="Jumlah Ibu Hamil" />
+              <span style="color: var(--text-secondary); font-size: 11px;">Tercatat pada Kelompok Rentan</span>
+            </div>
+          </div>
+
+          <div class="summary-preview">
+            <div>
+              <span style="color: var(--text-secondary);">Kalkulasi Menetap (L+P)</span>
+              <strong id="calcMenetapPreview">0 Jiwa</strong>
+            </div>
+            <div>
+              <span style="color: var(--text-secondary);">Kalkulasi Kelompok Rentan</span>
+              <strong id="calcRentanPreview">0 Jiwa</strong>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">Simpan &amp; Sinkronkan</button>
+            <button type="button" id="btnCancelEdit" class="btn">Bersihkan Form</button>
+          </div>
+          <div id="formToast" class="toast"></div>
+        </form>
+      </section>
+
+      <!-- KELOLA DATA & BACKUP JSON -->
+      <section class="panel">
+        <h2 class="panel-title">Cadangan JSON &amp; Pengaturan Data</h2>
+        <p class="panel-sub">Salin atau impor data JSON untuk memindahkan data antar perangkat atau mengembalikan data awal.</p>
+
+        <div class="form-actions" style="margin-bottom: 10px;">
+          <button type="button" id="btnExportJson" class="btn btn-primary">Ekspor JSON</button>
+          <button type="button" id="btnImportJson" class="btn">Impor JSON ke Penyimpanan</button>
+          <button type="button" id="btnSeedData" class="btn btn-danger">Reset ke Data Awal</button>
+        </div>
+
+        <textarea id="jsonBox" class="json-area" placeholder="Data JSON posko akan muncul di sini..."></textarea>
+
+        <h3 class="panel-title" style="margin-top: 12px;">Daftar Posko Tersimpan</h3>
+        <p class="panel-sub">Pilih Edit untuk mengubah angka posko atau Hapus untuk menghapus data.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Posko</th>
+                <th>Wilayah</th>
+                <th class="num">Menetap</th>
+                <th class="num">KK</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminPoskoTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="./pusdalops-data.js"></script>
+  <script>
+    let poskoList = [];
+
+    const numVal = (id) => Math.max(0, Number(document.getElementById(id).value || 0));
+
+    function updateLiveCalculationPreview() {
+      const sumLP =
+        numVal('bayiL') + numVal('bayiP') +
+        numVal('balitaL') + numVal('balitaP') +
+        numVal('anakL') + numVal('anakP') +
+        numVal('remajaL') + numVal('remajaP') +
+        numVal('dewasaL') + numVal('dewasaP') +
+        numVal('lansiaL') + numVal('lansiaP');
+
+      const rentan =
+        numVal('bayiL') + numVal('bayiP') +
+        numVal('balitaL') + numVal('balitaP') +
+        numVal('lansiaL') + numVal('lansiaP') +
+        numVal('ibuHamil') +
+        numVal('disabilitasL') + numVal('disabilitasP');
+
+      const menetapField = document.getElementById('inputMenetapOverride').value;
+      const menetapFinal = menetapField !== '' ? Math.max(0, Number(menetapField)) : sumLP;
+
+      document.getElementById('calcMenetapPreview').textContent = `${formatNumberID(menetapFinal)} Jiwa`;
+      document.getElementById('calcRentanPreview').textContent = `${formatNumberID(rentan)} Jiwa`;
+    }
+
+    function resetForm() {
+      document.getElementById('editPoskoId').value = '';
+      document.getElementById('formHeading').textContent = 'Tambah Data Posko Baru';
+      document.getElementById('poskoForm').reset();
+      updateLiveCalculationPreview();
+    }
+
+    function fillFormForEdit(id) {
+      const item = poskoList.find((p) => p.id === id);
+      if (!item) return;
+
+      document.getElementById('editPoskoId').value = item.id;
+      document.getElementById('formHeading').textContent = `Edit Data Posko: ${item.nama}`;
+      document.getElementById('inputNama').value = item.nama;
+      document.getElementById('inputWilayah').value = item.wilayah;
+      document.getElementById('inputStatus').value = item.status;
+      document.getElementById('inputKoordinator').value = item.koordinator;
+      document.getElementById('inputKK').value = item.kk;
+      document.getElementById('inputMasuk').value = item.masuk;
+      document.getElementById('inputKeluar').value = item.keluar;
+      document.getElementById('inputMasukHariIni').value = item.masukHariIni;
+      document.getElementById('inputKeluarHariIni').value = item.keluarHariIni;
+      document.getElementById('inputMenetapOverride').value = item.menetap;
+      document.getElementById('inputTotalOverride').value = item.totalTerdata;
+
+      const k = item.kategori;
+      document.getElementById('bayiL').value = k.bayi.l;
+      document.getElementById('bayiP').value = k.bayi.p;
+      document.getElementById('balitaL').value = k.balita.l;
+      document.getElementById('balitaP').value = k.balita.p;
+      document.getElementById('anakL').value = k.anak.l;
+      document.getElementById('anakP').value = k.anak.p;
+      document.getElementById('remajaL').value = k.remaja.l;
+      document.getElementById('remajaP').value = k.remaja.p;
+      document.getElementById('dewasaL').value = k.dewasaL;
+      document.getElementById('dewasaP').value = k.dewasaP;
+      document.getElementById('lansiaL').value = k.lansia.l;
+      document.getElementById('lansiaP').value = k.lansia.p;
+      document.getElementById('disabilitasL').value = k.disabilitas.l;
+      document.getElementById('disabilitasP').value = k.disabilitas.p;
+      document.getElementById('ibuHamil').value = k.ibuHamil;
+
+      updateLiveCalculationPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminPoskoTable');
+      const meta = loadMetaInfo();
+      document.getElementById('adminLastSync').textContent = `Sinkron: ${meta.lastUpdatedText || '-'}`;
+
+      if (poskoList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:16px;">Belum ada data posko.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = poskoList.map((item) => `
+        <tr>
+          <td><strong>${item.nama}</strong></td>
+          <td>${item.wilayah}</td>
+          <td class="num">${formatNumberID(item.menetap)}</td>
+          <td class="num">${formatNumberID(item.kk)}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-edit="${item.id}">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del="${item.id}">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('formToast');
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = '';
+      }, 3500);
+    }
+
+    document.getElementById('poskoForm').addEventListener('input', updateLiveCalculationPreview);
+
+    document.getElementById('poskoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('editPoskoId').value;
+      const nowIso = new Date().toISOString();
+
+      const sumLP =
+        numVal('bayiL') + numVal('bayiP') +
+        numVal('balitaL') + numVal('balitaP') +
+        numVal('anakL') + numVal('anakP') +
+        numVal('remajaL') + numVal('remajaP') +
+        numVal('dewasaL') + numVal('dewasaP') +
+        numVal('lansiaL') + numVal('lansiaP');
+
+      const menetapRaw = document.getElementById('inputMenetapOverride').value;
+      const menetap = menetapRaw !== '' ? Math.max(0, Number(menetapRaw)) : sumLP;
+      const masuk = numVal('inputMasuk');
+      const keluar = numVal('inputKeluar');
+      const totalRaw = document.getElementById('inputTotalOverride').value;
+      const totalTerdata = totalRaw !== '' ? Math.max(0, Number(totalRaw)) : Math.max(0, menetap + masuk - keluar);
+
+      const rentan =
+        numVal('bayiL') + numVal('bayiP') +
+        numVal('balitaL') + numVal('balitaP') +
+        numVal('lansiaL') + numVal('lansiaP') +
+        numVal('ibuHamil') +
+        numVal('disabilitasL') + numVal('disabilitasP');
+
+      const payload = normalizePosko({
+        id: existingId || `PSK-${Date.now().toString().slice(-5)}`,
+        nama: document.getElementById('inputNama').value,
+        wilayah: document.getElementById('inputWilayah').value,
+        status: document.getElementById('inputStatus').value,
+        koordinator: document.getElementById('inputKoordinator').value || 'Regu Piket Pusdalops',
+        kk: numVal('inputKK'),
+        menetap,
+        masuk,
+        keluar,
+        masukHariIni: numVal('inputMasukHariIni'),
+        keluarHariIni: numVal('inputKeluarHariIni'),
+        totalTerdata,
+        kelompokRentan: rentan,
+        kategori: {
+          bayi: { l: numVal('bayiL'), p: numVal('bayiP') },
+          balita: { l: numVal('balitaL'), p: numVal('balitaP') },
+          anak: { l: numVal('anakL'), p: numVal('anakP') },
+          remaja: { l: numVal('remajaL'), p: numVal('remajaP') },
+          dewasaL: numVal('dewasaL'),
+          dewasaP: numVal('dewasaP'),
+          lansia: { l: numVal('lansiaL'), p: numVal('lansiaP') },
+          ibuHamil: numVal('ibuHamil'),
+          disabilitas: { l: numVal('disabilitasL'), p: numVal('disabilitasP') }
+        },
+        updateTerakhir: 'Baru saja',
+        updatedAt: nowIso
+      });
+
+      if (existingId) {
+        poskoList = poskoList.map((p) => (p.id === existingId ? payload : p));
+        showToast(`Data "${payload.nama}" berhasil diperbarui dan disinkronkan.`);
+      } else {
+        poskoList.push(payload);
+        showToast(`Posko "${payload.nama}" berhasil ditambahkan ke dashboard.`);
+      }
+
+      poskoList = savePoskoData(poskoList, true);
+      renderAdminTable();
+      resetForm();
+    });
+
+    document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
+
+    document.getElementById('adminPoskoTable').addEventListener('click', (e) => {
+      const editId = e.target.getAttribute('data-edit');
+      const delId = e.target.getAttribute('data-del');
+
+      if (editId) {
+        fillFormForEdit(editId);
+      } else if (delId) {
+        const target = poskoList.find((p) => p.id === delId);
+        if (!target) return;
+        if (confirm(`Hapus data posko "${target.nama}"?`)) {
+          poskoList = poskoList.filter((p) => p.id !== delId);
+          poskoList = savePoskoData(poskoList, true);
+          renderAdminTable();
+          showToast(`Posko "${target.nama}" dihapus.`);
+        }
+      }
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      document.getElementById('jsonBox').value = JSON.stringify(poskoList, null, 2);
+      showToast('JSON diekspor ke kotak teks.');
+    });
+
+    document.getElementById('btnImportJson').addEventListener('click', () => {
+      try {
+        const raw = document.getElementById('jsonBox').value;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          alert('Format JSON harus berupa array daftar posko.');
+          return;
+        }
+        poskoList = savePoskoData(parsed, true);
+        renderAdminTable();
+        showToast('Data JSON berhasil diimpor dan disinkronkan ke dashboard.');
+      } catch (err) {
+        alert('JSON tidak valid: ' + err.message);
+      }
+    });
+
+    document.getElementById('btnSeedData').addEventListener('click', () => {
+      if (!confirm('Kembalikan seluruh data ke data awal Pusdalops?')) return;
+      poskoList = savePoskoData(INITIAL_POSKO_DATA, true);
+      renderAdminTable();
+      resetForm();
+      showToast('Data dikembalikan ke data awal.');
+    });
+
+    initThemeSystem();
+    poskoList = loadPoskoData();
+    renderAdminTable();
+    updateLiveCalculationPreview();
+  </script>
+</body>
+</html>
