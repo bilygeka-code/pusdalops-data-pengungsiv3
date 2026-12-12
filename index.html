@@ -176,9 +176,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
       gap: 10px;
-      margin-left: auto;
     }
 
     .live-pill {
@@ -708,8 +706,6 @@
           <span>Update Terakhir:</span>
           <strong id="lastUpdatedText">11 Des 2026, 21:35 WIT</strong>
         </div>
-        <input id="searchInput" class="search-input" type="search" placeholder="Cari posko / wilayah..." />
-        <a href="./admin.html" class="admin-link-btn">Panel Admin →</a>
         <div class="theme-control">
           <label for="themeSelect">Tema:</label>
           <select id="themeSelect" class="theme-select" aria-label="Pilih Mode Tampilan">
@@ -718,6 +714,8 @@
           </select>
           <button id="btnToggleTheme" type="button" class="btn" style="padding: 4px 9px; font-size: 11px;">Mode Terang</button>
         </div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cari posko / wilayah..." />
+        <a href="./admin.html" class="admin-link-btn">Panel Admin →</a>
       </div>
     </header>
 
@@ -878,49 +876,6 @@
 
   <script src="./pusdalops-data.js"></script>
   <script>
-    const THEME_STORAGE_KEY = 'pusdalops_theme';
-
-    function applyTheme(theme) {
-      const normalized = theme === 'light' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', normalized);
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, normalized);
-      } catch (_) {}
-
-      const selectEl = document.getElementById('themeSelect');
-      const btnEl = document.getElementById('btnToggleTheme');
-      if (selectEl) selectEl.value = normalized;
-      if (btnEl) {
-        btnEl.textContent = normalized === 'dark' ? 'Mode Terang' : 'Mode Gelap';
-      }
-    }
-
-    function setupThemeControls() {
-      let savedTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      try {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY);
-        if (stored === 'light' || stored === 'dark') savedTheme = stored;
-      } catch (_) {}
-
-      if (typeof initThemeSystem === 'function') {
-        try { initThemeSystem(); } catch (_) {}
-      }
-      applyTheme(savedTheme);
-
-      const selectEl = document.getElementById('themeSelect');
-      const btnEl = document.getElementById('btnToggleTheme');
-
-      if (selectEl) {
-        selectEl.addEventListener('change', (e) => applyTheme(e.target.value));
-      }
-      if (btnEl) {
-        btnEl.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-theme') || 'dark';
-          applyTheme(current === 'dark' ? 'light' : 'dark');
-        });
-      }
-    }
-
     const state = {
       allData: [],
       wilayah: 'ALL',
@@ -1218,7 +1173,8 @@
         csvLines.push(line);
       });
 
-      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csvLines.join('
+')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1301,7 +1257,7 @@
       document.getElementById('countdownText').textContent = `${mins}:${secs}`;
     }, 1000);
 
-    setupThemeControls();
+    initThemeSystem();
     renderDashboard();
   </script>
 </body>
