@@ -3,62 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Admin • PUSDALOPS PB – Manajemen Data Pengungsi</title>
+  <title>Panel Admin • PUSDALOPS PB • BPBD PROVINSI PAPUA</title>
   <style>
     :root,
     :root[data-theme="dark"] {
-      --bg-main: #060b14;
-      --bg-grad-top: #0e1d34;
-      --bg-panel: #0b1424;
-      --bg-topbar: rgba(11, 20, 36, 0.94);
-      --bg-card: #0e1a2e;
-      --bg-card-inner: #08101d;
-      --bg-input: #08111f;
+      --bg-main: #09111e;
+      --bg-grad-top: #12243f;
+      --bg-panel: #0f1b2e;
+      --bg-topbar: rgba(15, 27, 46, 0.92);
+      --bg-card: #132238;
+      --bg-card-hover: #172943;
+      --bg-card-inner: #0c1626;
+      --bg-input: #0c1626;
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(56, 189, 248, 0.35);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-blue: #38bdf8;
-      --accent-green: #10b981;
+      --accent-indigo: #6366f1;
+      --accent-green: #22c55e;
       --accent-amber: #f59e0b;
       --accent-rose: #f43f5e;
-      --tab-active-bg: #2563eb;
-      --tab-active-text: #ffffff;
-      --quick-minus-bg: #172554;
-      --quick-minus-text: #93c5fd;
-      --quick-minus-border: rgba(59, 130, 246, 0.35);
-      --quick-plus-bg: #064e3b;
-      --quick-plus-text: #6ee7b7;
-      --quick-plus-border: rgba(16, 185, 129, 0.35);
-      --modal-backdrop: rgba(2, 6, 14, 0.78);
+      --pill-live-bg: rgba(34, 197, 94, 0.14);
+      --pill-live-text: #4ade80;
+      --pill-live-border: rgba(34, 197, 94, 0.35);
+      --primary-btn-bg: rgba(56, 189, 248, 0.16);
+      --primary-btn-border: rgba(56, 189, 248, 0.35);
+      --primary-btn-text: #e0f2fe;
+      --success-btn-bg: rgba(34, 197, 94, 0.18);
+      --success-btn-border: rgba(34, 197, 94, 0.45);
+      --success-btn-text: #bbf7d0;
+      --danger-btn-bg: rgba(244, 63, 94, 0.16);
+      --danger-btn-border: rgba(244, 63, 94, 0.4);
+      --danger-btn-text: #fecdd3;
+      --quick-minus-bg: rgba(56, 189, 248, 0.14);
+      --quick-minus-text: #7dd3fc;
+      --quick-minus-border: rgba(56, 189, 248, 0.35);
+      --quick-plus-bg: rgba(34, 197, 94, 0.16);
+      --quick-plus-text: #4ade80;
+      --quick-plus-border: rgba(34, 197, 94, 0.38);
+      --modal-backdrop: rgba(9, 17, 30, 0.8);
     }
 
     :root[data-theme="light"] {
-      --bg-main: #edf2f7;
-      --bg-grad-top: #dbeafe;
+      --bg-main: #eef3f9;
+      --bg-grad-top: #dce8f6;
       --bg-panel: #ffffff;
-      --bg-topbar: rgba(255, 255, 255, 0.96);
+      --bg-topbar: rgba(255, 255, 255, 0.95);
       --bg-card: #f8fafc;
+      --bg-card-hover: #eff6ff;
       --bg-card-inner: #f1f5f9;
       --bg-input: #f1f5f9;
       --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(37, 99, 235, 0.38);
+      --border-strong: rgba(2, 132, 199, 0.45);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --accent-blue: #2563eb;
-      --accent-green: #059669;
+      --accent-blue: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-green: #16a34a;
       --accent-amber: #d97706;
       --accent-rose: #dc2626;
-      --tab-active-bg: #2563eb;
-      --tab-active-text: #ffffff;
-      --quick-minus-bg: #dbeafe;
-      --quick-minus-text: #1d4ed8;
-      --quick-minus-border: rgba(37, 99, 235, 0.3);
-      --quick-plus-bg: #d1fae5;
-      --quick-plus-text: #047857;
-      --quick-plus-border: rgba(5, 150, 105, 0.3);
+      --pill-live-bg: rgba(22, 163, 74, 0.12);
+      --pill-live-text: #15803d;
+      --pill-live-border: rgba(22, 163, 74, 0.3);
+      --primary-btn-bg: rgba(2, 132, 199, 0.14);
+      --primary-btn-border: rgba(2, 132, 199, 0.35);
+      --primary-btn-text: #0c4a6e;
+      --success-btn-bg: rgba(22, 163, 74, 0.14);
+      --success-btn-border: rgba(22, 163, 74, 0.35);
+      --success-btn-text: #14532d;
+      --danger-btn-bg: rgba(220, 38, 38, 0.12);
+      --danger-btn-border: rgba(220, 38, 38, 0.35);
+      --danger-btn-text: #7f1d1d;
+      --quick-minus-bg: rgba(2, 132, 199, 0.12);
+      --quick-minus-text: #0369a1;
+      --quick-minus-border: rgba(2, 132, 199, 0.32);
+      --quick-plus-bg: rgba(22, 163, 74, 0.14);
+      --quick-plus-text: #15803d;
+      --quick-plus-border: rgba(22, 163, 74, 0.35);
       --modal-backdrop: rgba(15, 23, 42, 0.55);
     }
 
@@ -70,30 +94,30 @@
 
     body {
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, var(--bg-grad-top) 0%, var(--bg-main) 52%);
+      background: radial-gradient(circle at top left, var(--bg-grad-top) 0%, var(--bg-main) 55%);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.4;
+      line-height: 1.45;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 20px 36px;
+      padding: 18px 22px 34px;
     }
 
-    /* TOPBAR */
+    /* TOPBAR (SELARAS DASHBOARD UTAMA) */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       background: var(--bg-topbar);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 12px 18px;
       margin-bottom: 14px;
     }
 
@@ -104,14 +128,11 @@
     }
 
     .brand-logo {
-      width: 44px;
       height: 44px;
-      border-radius: 10px;
+      width: auto;
+      max-width: 64px;
       object-fit: contain;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 3px;
-      flex-shrink: 0;
+      display: block;
     }
 
     .role-row {
@@ -119,45 +140,55 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .role-badge {
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--accent-amber);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      background: var(--primary-btn-bg);
+      color: var(--accent-blue);
+      border: 1px solid var(--primary-btn-border);
     }
 
-    .cloud-badge {
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--pill-live-bg);
+      color: var(--pill-live-text);
+      border: 1px solid var(--pill-live-border);
+      border-radius: 999px;
+      padding: 2px 9px;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent-green);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      letter-spacing: 0.3px;
+    }
+
+    .dot-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
 
     .brand-meta {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
-      margin-top: 2px;
     }
 
     .brand-meta strong {
-      color: var(--accent-amber);
+      color: var(--text-primary);
       font-weight: 700;
     }
 
@@ -166,7 +197,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 10px;
       margin-left: auto;
     }
 
@@ -174,9 +205,9 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-primary);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -187,42 +218,39 @@
     }
 
     .btn:hover {
-      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
     }
 
     .btn-add {
-      background: #059669;
-      border-color: #10b981;
-      color: #ffffff;
-    }
-
-    .btn-add:hover {
-      background: #047857;
+      background: var(--success-btn-bg);
+      border-color: var(--success-btn-border);
+      color: var(--success-btn-text);
     }
 
     .btn-dash {
-      background: var(--bg-card-inner);
-      border-color: var(--border-strong);
-      color: var(--accent-blue);
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-border);
+      color: var(--primary-btn-text);
     }
 
     .btn-exit {
-      background: rgba(148, 163, 184, 0.1);
+      background: var(--bg-input);
       color: var(--text-secondary);
     }
 
     .theme-control {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 6px 3px 8px;
+      border-radius: 10px;
+      padding: 4px 6px 4px 9px;
     }
 
     .theme-control label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -231,9 +259,9 @@
       background: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       outline: none;
@@ -243,36 +271,37 @@
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     .kpi-box {
-      background: var(--bg-panel);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 14px 15px;
     }
 
     .kpi-label {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .kpi-num-wrap {
       display: flex;
       align-items: baseline;
-      gap: 5px;
-      margin-bottom: 3px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
 
     .kpi-num {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
+      letter-spacing: -0.3px;
       line-height: 1.1;
     }
 
@@ -281,14 +310,14 @@
     .kpi-num.amber { color: var(--accent-amber); }
 
     .kpi-unit {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
       font-weight: 600;
     }
 
     .kpi-desc {
-      font-size: 10.5px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
 
     /* TAB BAR */
@@ -297,16 +326,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .tab-btn {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -321,9 +350,9 @@
     }
 
     .tab-btn.active {
-      background: var(--tab-active-bg);
-      border-color: var(--tab-active-bg);
-      color: var(--tab-active-text);
+      background: var(--primary-btn-bg);
+      border-color: var(--border-strong);
+      color: var(--primary-btn-text);
       font-weight: 700;
     }
 
@@ -334,30 +363,29 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(37, 99, 235, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 10px;
-      padding: 9px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
       margin-bottom: 14px;
-      font-size: 11.5px;
+      font-size: 12px;
     }
 
     .quick-banner-text {
-      color: var(--text-primary);
+      color: var(--text-secondary);
     }
 
     .quick-banner-text strong {
-      color: var(--accent-blue);
+      color: var(--text-primary);
     }
 
     .quick-add-link {
-      color: var(--accent-green);
+      color: var(--accent-blue);
       background: none;
       border: none;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
     }
 
     .quick-add-link:hover {
@@ -374,12 +402,12 @@
     .posko-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 11px;
       transition: border-color 0.15s ease;
     }
 
@@ -398,39 +426,39 @@
     .posko-badges {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .badge-aktif {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--accent-green);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-live-bg);
+      color: var(--pill-live-text);
+      border: 1px solid var(--pill-live-border);
       text-transform: uppercase;
     }
 
     .badge-nonaktif {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(148, 163, 184, 0.16);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card-inner);
       color: var(--text-secondary);
       border: 1px solid var(--border);
       text-transform: uppercase;
     }
 
     .badge-new {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.16);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-btn-bg);
       color: var(--accent-blue);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid var(--primary-btn-border);
     }
 
     .card-icon-actions {
@@ -440,43 +468,43 @@
     }
 
     .icon-btn {
-      background: transparent;
-      border: 1px solid transparent;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       color: var(--text-secondary);
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 11.5px;
       cursor: pointer;
     }
 
     .icon-btn:hover {
-      background: var(--bg-card-inner);
-      border-color: var(--border);
+      border-color: var(--border-strong);
       color: var(--text-primary);
     }
 
     .icon-btn.del:hover {
       color: var(--accent-rose);
+      border-color: var(--accent-rose);
     }
 
     .posko-name {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
 
     .posko-loc {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-secondary);
     }
 
     /* MANUAL TOTAL BOX */
     .manual-box {
-      background: var(--bg-card-inner);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-radius: 10px;
+      padding: 10px 12px;
     }
 
     .manual-head {
@@ -488,7 +516,7 @@
     }
 
     .manual-label {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.3px;
       text-transform: uppercase;
@@ -496,35 +524,35 @@
     }
 
     .btn-manual {
-      background: var(--bg-card);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      border-radius: 5px;
-      padding: 2px 8px;
-      font-size: 10px;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .btn-manual:hover {
-      border-color: var(--accent-blue);
+      border-color: var(--border-strong);
       color: var(--accent-blue);
     }
 
     .manual-val-row {
       display: flex;
       align-items: baseline;
-      gap: 5px;
+      gap: 6px;
     }
 
     .manual-val {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     .manual-unit {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-secondary);
     }
 
@@ -536,14 +564,14 @@
     }
 
     .stepper-box {
-      background: var(--bg-card-inner);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 9px 10px;
     }
 
     .stepper-title {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.3px;
       text-transform: uppercase;
@@ -552,7 +580,7 @@
     }
 
     .stepper-val {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       margin-bottom: 7px;
     }
@@ -567,9 +595,9 @@
     }
 
     .step-btn {
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 4px 0;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -597,10 +625,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
-      font-size: 10px;
-      color: var(--text-muted);
+      font-size: 11px;
+      color: var(--text-secondary);
     }
 
     .posko-foot strong.diff-pos { color: var(--accent-green); }
@@ -610,18 +638,18 @@
     .panel-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 16px 18px;
     }
 
     .panel-heading {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .panel-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       margin-bottom: 12px;
     }
@@ -635,32 +663,32 @@
       border-radius: 9px;
       padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       margin-bottom: 10px;
     }
 
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       max-height: 360px;
       overflow-y: auto;
     }
 
     .log-item {
-      background: var(--bg-card-inner);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       gap: 10px;
     }
 
     .log-time {
-      color: var(--text-muted);
-      font-size: 10.5px;
+      color: var(--text-secondary);
+      font-size: 11px;
       white-space: nowrap;
     }
 
@@ -735,8 +763,8 @@
       background: var(--bg-input);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 9px;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 12px;
       outline: none;
     }
@@ -747,10 +775,10 @@
     }
 
     .cat-box {
-      background: var(--bg-card-inner);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 11px;
+      padding: 12px;
       margin: 10px 0 12px;
     }
 
@@ -766,7 +794,7 @@
       gap: 8px;
       align-items: center;
       margin-bottom: 6px;
-      font-size: 11.5px;
+      font-size: 12px;
     }
 
     .cat-row:last-child {
@@ -789,8 +817,8 @@
       border: 1px solid var(--accent-green);
       color: var(--text-primary);
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 11.5px;
+      padding: 10px 14px;
+      font-size: 12px;
       font-weight: 600;
       display: none;
       z-index: 60;
@@ -832,11 +860,11 @@
         <div>
           <div class="role-row">
             <span class="role-badge">PANEL ADMINISTRATOR</span>
-            <span class="cloud-badge" id="cloudSyncBadge">SINKRON LOKAL / CLOUD</span>
+            <span class="live-pill"><span class="dot-pulse"></span> LIVE CLOUD</span>
           </div>
-          <div class="brand-title">PUSDALOPS PB – MANAJEMEN DATA PENGUNGSI</div>
+          <div class="brand-title">PUSDALOPS PB • BPBD PROVINSI PAPUA</div>
           <div class="brand-meta">
-            Petugas Piket: <strong>Pusdalops PB</strong> • <span id="headerClock">12/12/2026 10:46 WIT</span>
+            Manajemen Data Pengungsi • Petugas Piket: <strong>Pusdalops PB</strong> • <span id="headerClock">12/12/2026 10:58 WIT</span>
           </div>
         </div>
       </div>
@@ -851,7 +879,7 @@
             <option value="dark">Mode Gelap</option>
             <option value="light">Mode Terang</option>
           </select>
-          <button id="btnToggleTheme" type="button" class="btn" style="padding: 3px 8px; font-size: 10.5px;">Mode Terang</button>
+          <button id="btnToggleTheme" type="button" class="btn" style="padding: 4px 9px; font-size: 11px;">Mode Terang</button>
         </div>
       </div>
     </header>
@@ -891,7 +919,7 @@
           <span id="kpiRentan" class="kpi-num amber">0</span>
           <span class="kpi-unit">Jiwa</span>
         </div>
-        <div class="kpi-desc">25 Jiwa dari Pengungsi Menetap</div>
+        <div id="kpiRentanSub" class="kpi-desc">0 Jiwa dari Pengungsi Menetap</div>
       </article>
 
       <article class="kpi-box">
@@ -908,7 +936,7 @@
     <nav class="tab-bar" aria-label="Navigasi Panel Admin">
       <button type="button" class="tab-btn active" data-tab="manajemen">Manajemen Data Pos Pengungsian</button>
       <button type="button" class="tab-btn" data-tab="operasional">Pengaturan Operasional</button>
-      <button type="button" class="tab-btn" data-tab="backup">Laporan Cepat WA & Backup Data</button>
+      <button type="button" class="tab-btn" data-tab="backup">Laporan Cepat WA &amp; Backup Data</button>
       <button type="button" class="tab-btn" data-tab="log">Log Aktivitas (<span id="logCountLabel">0</span>)</button>
     </nav>
 
@@ -916,7 +944,7 @@
     <div id="tab-manajemen">
       <div class="quick-banner">
         <div class="quick-banner-text">
-          <strong>Update Cepat Lapangan:</strong> Gunakan tombol <strong>+1 / -1</strong> atau <strong>+5 / -5</strong> untuk Pengungsi Menetap & KK, atau klik tombol <strong>Manual</strong> untuk edit manual Total Pengungsi Terdata di Posko & rincian kategori L dan P.
+          <strong>Update Cepat Lapangan:</strong> Gunakan tombol <strong>+1 / -1</strong> atau <strong>+5 / -5</strong> untuk Pengungsi Menetap &amp; KK, atau klik tombol <strong>Manual</strong> untuk edit manual Total Pengungsi Terdata di Posko &amp; rincian kategori L dan P.
         </div>
         <button type="button" id="btnBannerAddPosko" class="quick-add-link">+ Tambah Posko</button>
       </div>
@@ -928,7 +956,7 @@
     <div id="tab-operasional" style="display:none;">
       <section class="panel-card">
         <h2 class="panel-heading">Pengaturan Operasional Posko</h2>
-        <p class="panel-sub">Kelola kapasitas standar posko, status operasional, dan pemulihan data awal Pusdalops.</p>
+        <p class="panel-sub">Kelola kapasitas standar posko, nama regu piket, dan pemulihan data awal Pusdalops.</p>
         <div class="form-grid-2">
           <div class="field">
             <label for="cfgKapasitasDefault">Kapasitas Standar per Posko (Jiwa)</label>
@@ -949,7 +977,7 @@
     <!-- TAB 3: LAPORAN CEPAT WA & BACKUP DATA -->
     <div id="tab-backup" style="display:none;">
       <section class="panel-card">
-        <h2 class="panel-heading">Laporan Cepat WhatsApp & Cadangan JSON</h2>
+        <h2 class="panel-heading">Laporan Cepat WhatsApp &amp; Cadangan JSON</h2>
         <p class="panel-sub">Salin ringkasan laporan situasi ke WhatsApp atau ekspor/impor JSON data posko.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <button type="button" id="btnGenerateWaText" class="btn btn-add">Buat Teks Laporan WA</button>
@@ -1053,7 +1081,7 @@
         </div>
 
         <div class="cat-box">
-          <div class="cat-box-title">Rincian Kategori Usia & Kelompok Khusus (L / P)</div>
+          <div class="cat-box-title">Rincian Kategori Usia &amp; Kelompok Khusus (L / P)</div>
 
           <div class="cat-row">
             <span>Bayi (0–11 Bln)</span>
@@ -1093,13 +1121,13 @@
           <div class="cat-row">
             <span>Ibu Hamil (Khusus - Jiwa)</span>
             <input id="ibuHamil" type="number" min="0" value="0" placeholder="Jumlah Ibu Hamil" />
-            <span style="color: var(--text-secondary); font-size: 10.5px;">Kelompok Rentan</span>
+            <span style="color: var(--text-secondary); font-size: 11px;">Kelompok Rentan</span>
           </div>
         </div>
 
         <div class="modal-actions">
           <button type="button" id="btnCancelModal" class="btn">Batal</button>
-          <button type="submit" class="btn btn-add">Simpan & Sinkronkan</button>
+          <button type="submit" class="btn btn-add">Simpan &amp; Sinkronkan</button>
         </div>
       </form>
     </div>
@@ -1236,10 +1264,10 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function computeRentan(item) {
@@ -1269,6 +1297,7 @@
       document.getElementById('kpiMenetap').textContent = formatNumberID(menetap);
       document.getElementById('kpiKK').textContent = formatNumberID(kk);
       document.getElementById('kpiRentan').textContent = formatNumberID(rentan);
+      document.getElementById('kpiRentanSub').textContent = `${formatNumberID(rentan)} Jiwa dari Pengungsi Menetap`;
       document.getElementById('kpiPoskoAktif').textContent = formatNumberID(aktifCount);
       document.getElementById('kpiKapasitasSub').textContent = `Total: ${formatNumberID(totalCap)} Jiwa`;
     }
@@ -1294,7 +1323,7 @@
         const diffClass = diff >= 0 ? 'diff-pos' : 'diff-neg';
         const timeBadge = item.updateTerakhir && item.updateTerakhir.includes('WIT')
           ? item.updateTerakhir
-          : (item.updateTerakhir || '10:46 WIT');
+          : (item.updateTerakhir || '10:58 WIT');
 
         return `
           <article class="posko-card" data-id="${escapeHtml(item.id)}">
@@ -1327,7 +1356,7 @@
             <div class="stepper-grid">
               <div class="stepper-box">
                 <div class="stepper-title">PENGUNGSI MENETAP</div>
-                <div class="stepper-val blue">${formatNumberID(item.menetap)} <span style="font-size:10px; font-weight:600; color:var(--text-secondary);">Jiwa</span></div>
+                <div class="stepper-val blue">${formatNumberID(item.menetap)} <span style="font-size:10.5px; font-weight:600; color:var(--text-secondary);">Jiwa</span></div>
                 <div class="stepper-btns">
                   <button type="button" class="step-btn step-minus" data-action="step" data-field="menetap" data-delta="-5" data-id="${escapeHtml(item.id)}">-5</button>
                   <button type="button" class="step-btn step-minus" data-action="step" data-field="menetap" data-delta="-1" data-id="${escapeHtml(item.id)}">-1</button>
@@ -1338,7 +1367,7 @@
 
               <div class="stepper-box">
                 <div class="stepper-title">KEPALA KELUARGA</div>
-                <div class="stepper-val amber">${formatNumberID(item.kk)} <span style="font-size:10px; font-weight:600; color:var(--text-secondary);">KK</span></div>
+                <div class="stepper-val amber">${formatNumberID(item.kk)} <span style="font-size:10.5px; font-weight:600; color:var(--text-secondary);">KK</span></div>
                 <div class="stepper-btns">
                   <button type="button" class="step-btn step-minus" data-action="step" data-field="kk" data-delta="-5" data-id="${escapeHtml(item.id)}">-5</button>
                   <button type="button" class="step-btn step-minus" data-action="step" data-field="kk" data-delta="-1" data-id="${escapeHtml(item.id)}">-1</button>
@@ -1414,7 +1443,6 @@
       document.getElementById('poskoModal').classList.remove('open');
     }
 
-    // Tab switching
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
@@ -1426,7 +1454,6 @@
       });
     });
 
-    // Modal triggers
     document.getElementById('btnOpenAddModal').addEventListener('click', openModalForAdd);
     document.getElementById('btnBannerAddPosko').addEventListener('click', openModalForAdd);
     document.getElementById('btnCloseModal').addEventListener('click', closeModal);
@@ -1435,7 +1462,6 @@
       if (e.target.id === 'poskoModal') closeModal();
     });
 
-    // Card actions: steppers, manual total, edit, delete
     document.getElementById('poskoCardsGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -1488,7 +1514,6 @@
       }
     });
 
-    // Save Posko Form
     document.getElementById('poskoForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const existingId = document.getElementById('editPoskoId').value;
@@ -1564,7 +1589,6 @@
       syncAll();
     });
 
-    // Operational & Backup tab actions
     document.getElementById('btnSaveOpsConfig').addEventListener('click', () => {
       opsConfig.kapasitasDefault = Math.max(0, Number(document.getElementById('cfgKapasitasDefault').value || 500));
       opsConfig.petugas = document.getElementById('cfgNamaPetugas').value.trim() || 'Pusdalops PB';
